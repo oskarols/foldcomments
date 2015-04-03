@@ -47,7 +47,12 @@ class CommentsMixin:
             if previous_stripped_comment.end() + 1 == stripped_comment.begin():
                 conc_comments[-1] = conc_comments[-1].cover(comments[index])
             else:
-                conc_comments.append(comments[index])
+                middleRegion = Region(previous_stripped_comment.end(), stripped_comment.begin())
+                if len(view.substr(middleRegion).encode('UTF-8').strip()) == 0:
+                    conc_comments[-1] = conc_comments[-1].cover(middleRegion)
+                    conc_comments[-1] = conc_comments[-1].cover(comments[index])
+                else:             
+                    conc_comments.append(comments[index])
 
         return conc_comments
 
