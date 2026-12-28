@@ -174,6 +174,9 @@ class CommentNodes:
         self.view.unfold(self.comments)
 
     def toggle_folding(self):
+        if not self.comments:
+            return
+
         def is_folded(comments):
             return self.view.unfold(comments[0])  # False if /already folded/
 
